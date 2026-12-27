@@ -1,10 +1,27 @@
 
-dataset/Processed/
+# Ignore original dataset
+dataset/raw/
 
-# Python / cache / local runtime
+# Ignore processed files except sample
+dataset/Processed/*
+!dataset/Processed/
+!dataset/Processed/sample_data.csv
+
+# Protect database credentials
+.env
+.env.*
+
+# Ignore VS Code settings
+.vscode/
+
+# Python cache
 __pycache__/
 *.py[cod]
 .pytest_cache/
-venv/
-reports/*.db
 
+# Virtual environments
+venv/
+.venv/
+
+# Local runtime and database files
+reports/*.db
