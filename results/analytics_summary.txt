@@ -1,0 +1,49 @@
+============================================================
+PHASE 9: SECURITY ANALYTICS & VISUALIZATION SUMMARY
+============================================================
+Generated At           : 2026-12-27T09:00:21.672958+00:00
+Total Records Analyzed : 10,000
+
+SOURCE FILES READ:
+  - C:\Users\neera\OneDrive\Desktop\minor project\results\predictions.csv
+  - C:\Users\neera\OneDrive\Desktop\minor project\results\attack_analysis.csv
+  - C:\Users\neera\OneDrive\Desktop\minor project\results\model_comparison.csv
+  - C:\Users\neera\OneDrive\Desktop\minor project\results\classification_report.txt
+
+TRAFFIC CLASSIFICATION COUNTS:
+  - Normal      : 9,825
+  - Suspicious  : 169
+  - Attack      : 6
+
+RISK LEVEL COUNTS:
+  - Low       : 9,993
+  - Medium    : 7
+  - High      : 0
+  - Critical  : 0
+
+RISK SCORE STATISTICS:
+  - Mean   : 0.2993
+  - Median : 0.0000
+  - Min    : 0.0000
+  - Max    : 45.0000
+
+ATTACK CATEGORIES:
+  - Normal Traffic      : 9,993
+  - Port Scanning       : 7
+
+TOP MODEL FROM COMPARISON:
+  - Model         : Random Forest
+  - Accuracy      : 100.00%
+  - Precision     : 100.00%
+  - Recall        : 100.00%
+  - Macro F1-score: 100.00%
+
+CONFUSION MATRICES PLOTTED: ['Decision Tree', 'Random Forest', 'Logistic Regression', 'XGBoost']
+
+GENERATED VISUALIZATION FILES:
+  - C:\Users\neera\OneDrive\Desktop\minor project\results\visualizations\attack_distribution_pie.png (76,034 bytes)
+  - C:\Users\neera\OneDrive\Desktop\minor project\results\visualizations\risk_level_bar.png (56,060 bytes)
+  - C:\Users\neera\OneDrive\Desktop\minor project\results\visualizations\attack_category_distribution.png (68,257 bytes)
+  - C:\Users\neera\OneDrive\Desktop\minor project\results\visualizations\model_performance_comparison.png (101,540 bytes)
+  - C:\Users\neera\OneDrive\Desktop\minor project\results\visualizations\risk_score_histogram.png (60,219 bytes)
+  - C:\Users\neera\OneDrive\Desktop\minor project\results\visualizations\confusion_matrix_heatmap.png (167,913 bytes)

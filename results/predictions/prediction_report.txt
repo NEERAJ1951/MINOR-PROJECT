@@ -1,0 +1,38 @@
+============================================================
+PHASE 5: ATTACK PREDICTION ENGINE REPORT
+============================================================
+Generated At          : 2026-12-27T08:36:33.781938+00:00
+Dataset Loaded        : C:\Users\neera\OneDrive\Desktop\minor project\dataset\cleaned_data.csv
+Best Model Loaded     : Random Forest
+Model File            : C:\Users\neera\OneDrive\Desktop\minor project\models\best_model.pkl
+Feature Count         : 52
+Analysis Mode         : UNBIASED HELD-OUT TEST SPLIT (80:20 split, ground-truth labels included)
+Train-Test Row Overlap: 0
+Total Records Analyzed: 2,000
+Normal Records        : 1,999
+Attack Records        : 1
+Risk Score Range      : 0.00 - 45.00 (verified within 0-100)
+Prediction Confidence : avg=99.86%, min=68.74%, max=100.00%
+NOTE: Prediction confidence reflects classifier certainty, NOT actual breach probability.
+NOTE: Detection does not mean prevention; follow recommended actions to investigate/respond.
+Held-out test exact matches: 2000/2000 (100.00%)
+
+ATTACK CATEGORIES (from trained label encoder):
+Attack Category Traffic Status  Predicted Count  Percentage (%)  Avg Confidence  Min Confidence  Max Confidence  Avg Risk Score  Max Risk Score
+ Normal Traffic         Normal             1999           99.95        0.998742        0.687395        1.000000            0.08            12.0
+  Port Scanning         Attack                1            0.05        0.739579        0.739579        0.739579           45.00            45.0
+
+RISK DISTRIBUTION:
+Severity Level Score Range  Record Count  Percentage (%)  Normal Count  Attack Count
+           LOW        0-20          1999           99.95          1999             0
+      MODERATE       21-40             0            0.00             0             0
+        MEDIUM       41-60             1            0.05             0             1
+          HIGH       61-80             0            0.00             0             0
+      CRITICAL      81-100             0            0.00             0             0
+
+SAMPLE PREDICTIONS (All detected attacks up to 5 + first 3 normal):
+ Record ID   Actual Label Predicted Label Traffic Status Attack Category  Prediction Confidence  Risk Score Severity Level                                                       Recommended Action
+TEST-00000 Normal Traffic  Normal Traffic         Normal  Normal Traffic               1.000000         0.0            LOW                                    Continue monitoring network activity.
+TEST-00001 Normal Traffic  Normal Traffic         Normal  Normal Traffic               1.000000         0.0            LOW                                    Continue monitoring network activity.
+TEST-00002 Normal Traffic  Normal Traffic         Normal  Normal Traffic               1.000000         0.0            LOW                                    Continue monitoring network activity.
+TEST-01137  Port Scanning   Port Scanning         Attack   Port Scanning               0.739579        45.0         MEDIUM Review connection patterns and investigate unexpected scanning activity.

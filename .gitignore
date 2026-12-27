@@ -1,3 +1,4 @@
+
 # Ignore original dataset
 dataset/raw/
 
@@ -15,8 +16,12 @@ dataset/Processed/*
 
 # Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
 
 # Virtual environments
 venv/
 .venv/
+
+# Local runtime and database files
+reports/*.db
