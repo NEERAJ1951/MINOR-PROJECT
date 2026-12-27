@@ -1,2 +1,20 @@
 
 dataset/Processed/
+
+# Environment and secrets
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Editor settings
+.vscode/
+
+# Local test records
+ml_test_record.json
+ml_attack_test.json
+
+# Dataset files
+dataset/

@@ -1,6 +1,7 @@
 import logging
 import asyncio
 from contextlib import asynccontextmanager
+from ml_service.inference import predict_log
 from src.backend.schemas.ip_block_schema import IPBlockRequest
 
 from src.backend.services.ip_block_service import (
@@ -113,6 +114,10 @@ class AuditLogRequest(BaseModel):
 class RiskAssessmentRequest(BaseModel):
     prediction: str
     confidence: float
+    source_ip: str = None
+
+class MLPredictionRequest(BaseModel):
+    log_record: dict
     source_ip: str = None
 
 class AlertRequest(BaseModel):
@@ -257,7 +262,85 @@ def assess_risk(request: RiskAssessmentRequest):
 
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error))
+@app.post("/api/ml/predict")
+def ml_predict(request: MLPredictionRequest):
+    db = SessionLocal()
 
+    try:
+        # Run ML model prediction
+        prediction = predict_log(request.log_record)
+
+        confidence = prediction["confidence"]
+
+        if confidence is None:
+            raise HTTPException(
+                status_code=500,
+                detail="Model confidence is unavailable"
+            )
+
+        # Save ML prediction to database
+        assessment = RiskAssessment(
+            prediction=prediction["predicted_class"],
+            confidence=confidence,
+            risk_score=int(round(prediction["risk_score"])),
+            risk_level=prediction["severity"],
+            source_ip=request.source_ip
+        )
+
+        db.add(assessment)
+        db.commit()
+        db.refresh(assessment)
+
+        # Generate alert for elevated risk
+        alert = None
+
+        if prediction["risk_score"] >= 25:
+            alert = create_alert(
+                prediction=prediction["attack_category"],
+                risk_score=int(round(prediction["risk_score"])),
+                risk_level=prediction["severity"],
+                source_ip=request.source_ip
+            )
+
+            create_audit_log(
+                action="ML Prediction Alert Created",
+                entity_type="Alert",
+                entity_id=alert["alert_id"],
+                details=(
+                    f"ML detected {prediction['attack_category']} "
+                    f"from {request.source_ip}"
+                )
+            )
+
+        return {
+            "risk_assessment": {
+                "assessment_id": assessment.id,
+                "prediction": prediction["predicted_class"],
+                "attack_category": prediction["attack_category"],
+                "confidence": confidence,
+                "risk_score": prediction["risk_score"],
+                "risk_level": prediction["severity"],
+                "source_ip": request.source_ip
+            },
+            "recommended_action": prediction["recommended_action"],
+            "validation_notes": prediction["validation_notes"],
+            "alert": alert
+        }
+
+    except ValueError as error:
+        db.rollback()
+        raise HTTPException(status_code=400, detail=str(error))
+
+    except Exception:
+        db.rollback()
+        logger.exception("ML prediction failed")
+        raise HTTPException(
+            status_code=500,
+            detail="ML prediction failed"
+        )
+
+    finally:
+        db.close()    
 @app.post("/api/audit")
 def create_audit(request: AuditLogRequest):
     return create_audit_log(
