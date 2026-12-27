@@ -1,0 +1,3 @@
+Attack Category,Traffic Status,Predicted Count,Percentage (%),Avg Confidence,Min Confidence,Max Confidence,Avg Risk Score,Max Risk Score
+Normal Traffic,Normal,1999,99.95,0.998742,0.687395,1.0,0.08,12.0
+Port Scanning,Attack,1,0.05,0.739579,0.739579,0.739579,45.0,45.0

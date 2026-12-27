@@ -1,0 +1,6 @@
+Severity Level,Score Range,Record Count,Percentage (%),Normal Count,Attack Count
+LOW,0-20,1999,99.95,1999,0
+MODERATE,21-40,0,0.0,0,0
+MEDIUM,41-60,1,0.05,0,1
+HIGH,61-80,0,0.0,0,0
+CRITICAL,81-100,0,0.0,0,0

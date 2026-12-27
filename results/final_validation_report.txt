@@ -1,0 +1,70 @@
+============================================================
+PHASE 11: FINAL ML VALIDATION & TEST REPORT
+============================================================
+Generated At       : 2026-12-27T09:07:00.972777+00:00
+Python Executable  : C:\Users\neera\OneDrive\Desktop\minor project\venv\Scripts\python.exe
+Dataset Tested     : C:\Users\neera\OneDrive\Desktop\minor project\dataset\cleaned_data.csv (existing_cleaned)
+Best Model         : Random Forest
+Tests Passed       : 13
+Tests Failed       : 0
+Pipeline Status    : PASSED (exit code 0)
+
+TESTS PASSED:
+  [PASS] Best model loading: Loaded Random Forest from best_model.pkl
+  [PASS] Preprocessing pipeline: Pipeline steps verified: ['imputer', 'scaler']
+  [PASS] Feature consistency & zero target leakage: 52 numeric features match model.n_features_in_; target 'Attack Type' excluded
+  [PASS] Prediction functionality: Returned valid label 'Normal Traffic'
+  [PASS] Missing & invalid/inf value handling: Handled 49 missing cols & 2 invalid/inf cells -> 'Normal Traffic', risk=0.0
+  [PASS] Unknown category & extra column handling: LabelEncoder rejects unseen label; predict_records safely ignores unknown extra columns
+  [PASS] Normal classification (held-out): Actual 'Normal Traffic' -> Normal (Normal Traffic)
+  [PASS] Attack classification (held-out): Actual 'Port Scanning' -> Attack (Port Scanning)
+  [PASS] Attack category prediction: Matched actual category 'Port Scanning'
+  [PASS] Confidence output: Valid confidence returned: 100.00% (classifier certainty, not breach prob.)
+  [PASS] Risk score generation: Normal risk=0.0, Attack risk=45.0 (both in [0, 100])
+  [PASS] Severity classification: Risk 45.0 -> Severity 'MEDIUM'
+  [PASS] End-to-end pipeline (src/run_pipeline.py): Exit code 0; all 10 stages completed cleanly
+
+TESTS FAILED:
+  (None — 0 failures)
+
+MODEL PERFORMANCE (ACTUAL HELD-OUT TEST SPLIT):
+  Test Records       : 2000
+  Train-Test Overlap : 0
+  Accuracy           : 100.00%
+  Precision (W)      : 100.00%
+  Recall (W)         : 100.00%
+  Macro F1-score     : 100.00%
+  Per-Class Recall   : {'Normal Traffic': 1.0, 'Port Scanning': 1.0}
+  Confusion Matrix   : [[1999, 0], [0, 1]] (classes: ['Normal Traffic', 'Port Scanning'])
+
+COMPONENT STATUS BREAKDOWN:
+  COMPLETED:
+    - Data preprocessing & leak-free 80:20 split (src/data_preprocessing.py)
+    - 4-model training & comparison (Decision Tree, Random Forest, Logistic Regression, XGBoost)
+    - Phase 4 evaluation, feature importance & charts (results/)
+    - Phase 5/7 batch prediction engine & risk scoring (results/predictions.csv, results/predictions/)
+    - Phase 6 final model selection (models/best_model.pkl, results/model_comparison.csv)
+    - Phase 8 security analysis (results/security_summary.json, attack_analysis.csv, security_report.txt)
+    - Phase 9 visualizations (results/visualizations/*.png, results/analytics_summary.txt)
+    - Phase 10 integrated pipeline (src/run_pipeline.py)
+    - Phase 11 validation suite & docs/ documentation
+  FAILED:
+    - None
+  UNVERIFIED:
+    - Multi-class performance on DoS, DDoS, Bot, Brute Force, Web Attack, and Infiltration (not present in current 10k-row sample).
+    - Real host/computer-level analysis using authentic Source IP / Hostname identifiers.
+    - Live network packet capture / streaming log ingestion and real-time latency under production load.
+    - External UI/browser end-to-end testing of dashboard/index.html (excluded from ML-only Phase 11 scope).
+
+MISSING COMPONENTS:
+  - Primary combined dataset missing: C:\Users\neera\OneDrive\Desktop\minor project\dataset\processed\combined_dataset.csv (using fallback dataset/cleaned_data.csv)
+  - Raw CIC-IDS2017 CSV folder missing/empty: C:\Users\neera\OneDrive\Desktop\minor project\dataset\raw
+  - results/system_analysis.csv not generated (no real host/system ID columns in current dataset)
+
+KNOWN LIMITATIONS:
+  - Severe class imbalance in current 10,000-row sample: Normal Traffic = 9,993 (99.93%), Port Scanning = 7 (0.07%); held-out test split has only 1 minority attack sample.
+  - Other CIC-IDS2017 attack categories (DoS, DDoS, Bot, Brute Force, Web Attack, Infiltration) are NOT present in the current 10k-row sample and remain unverified until full dataset CSVs are loaded.
+  - No real host/computer identifiers (Source IP, Hostname, System ID) exist in dataset/cleaned_data.csv.
+  - Model confidence represents classifier certainty, NOT guaranteed real-world breach probability.
+  - Detection does not equal prevention, and zero-day/unseen attacks are not guaranteed to be detected.
+  - No external production database, authentication, or live packet-capture ingestion is verified in this ML-only validation.
