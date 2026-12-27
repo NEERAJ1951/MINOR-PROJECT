@@ -1,2 +1,22 @@
+# Ignore original dataset
+dataset/raw/
 
-dataset/Processed/
+# Ignore processed files except sample
+dataset/Processed/*
+!dataset/Processed/
+!dataset/Processed/sample_data.csv
+
+# Protect database credentials
+.env
+.env.*
+
+# Ignore VS Code settings
+.vscode/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
