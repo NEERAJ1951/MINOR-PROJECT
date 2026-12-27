@@ -1,0 +1,155 @@
+
+.reports-page {
+  animation: reportFade 0.4s ease;
+}
+
+@keyframes reportFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reports-table-panel {
+  margin-top: 25px;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.reports-list {
+  margin-top: 20px;
+}
+
+.report-row {
+  display: grid;
+  grid-template-columns: 45px minmax(150px, 1fr) 90px 90px 110px 42px;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 8px;
+  border-bottom: 1px solid #252a2e;
+}
+
+.report-row:last-child {
+  border-bottom: none;
+}
+
+.report-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.10);
+  color: #10B981;
+}
+
+.report-info,
+.report-threats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.report-info strong,
+.report-threats strong {
+  color: #ebebeb;
+  font-size: 13px;
+}
+
+.report-info small,
+.report-threats small {
+  color: #879497;
+  font-size: 11px;
+}
+
+.report-risk {
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  background: rgba(16, 185, 129, 0.10);
+  color: #10B981;
+}
+
+.report-risk.medium {
+  background: rgba(245, 158, 11, 0.12);
+  color: #f59e0b;
+}
+
+.report-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #aab5b7;
+  font-size: 11px;
+}
+
+.report-download {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #30383b;
+  border-radius: 10px;
+  background: transparent;
+  color: #10B981;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: 0.25s;
+}
+
+.report-download:hover {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: #10B981;
+  transform: translateY(-2px);
+}
+
+.report-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 14px 17px;
+  border: 1px solid #30383b;
+  border-radius: 12px;
+  color: #879497;
+  font-size: 12px;
+}
+
+.report-note svg {
+  color: #10B981;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .report-row {
+    grid-template-columns: 40px 1fr 75px 36px;
+  }
+
+  .report-risk,
+  .report-status {
+    display: none;
+  }
+}
+
+@media (max-width: 550px) {
+  .reports-table-panel {
+    padding: 15px;
+  }
+
+  .report-row {
+    gap: 9px;
+    padding: 14px 0;
+  }
+
+  .report-info strong {
+    font-size: 11px;
+  }
+
+  .report-info small {
+    font-size: 10px;
+  }
+}

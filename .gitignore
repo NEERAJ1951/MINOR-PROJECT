@@ -1,27 +1,20 @@
 
-# Ignore original dataset
-dataset/raw/
+# Dependencies
+node_modules/
+frontend/node_modules/
 
-# Ignore processed files except sample
-dataset/Processed/*
-!dataset/Processed/
-!dataset/Processed/sample_data.csv
+# Build files
+dist/
+frontend/dist/
 
-# Protect database credentials
+# Environment variables
 .env
-.env.*
+.env.local
+.env.*.local
 
-# Ignore VS Code settings
-.vscode/
+# Logs
+npm-debug.log*
+yarn-debug.log*
 
-# Python cache
-__pycache__/
-*.py[cod]
-.pytest_cache/
-
-# Virtual environments
-venv/
-.venv/
-
-# Local runtime and database files
-reports/*.db
+# Dataset
+dataset/Processed/
