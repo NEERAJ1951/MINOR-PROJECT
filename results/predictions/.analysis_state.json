@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-27T08:36:33.781938+00:00",
+  "dataset_path": "C:\\Users\\neera\\OneDrive\\Desktop\\minor project\\dataset\\cleaned_data.csv",
+  "dataset_mtime": 1798358205.3072658,
+  "model_path": "C:\\Users\\neera\\OneDrive\\Desktop\\minor project\\models\\best_model.pkl",
+  "model_mtime": 1798360256.2285929,
+  "best_model_name": "Random Forest",
+  "mode": "test",
+  "batch_size": 500,
+  "total_records": 2000,
+  "normal_records": 1999,
+  "attack_records": 1,
+  "overlap_count": 0,
+  "avg_confidence": 0.998613,
+  "min_confidence": 0.687395,
+  "max_confidence": 1.0
+}

@@ -1,0 +1,21 @@
+Model,Class,Precision,Recall,F1-Score,Support
+Decision Tree,Normal Traffic,1.0,0.9995,0.99975,1999
+Decision Tree,Port Scanning,0.5,1.0,0.666667,1
+Decision Tree,accuracy,0.9995,0.9995,0.9995,2000
+Decision Tree,macro avg,0.75,0.99975,0.833208,2000
+Decision Tree,weighted avg,0.99975,0.9995,0.999583,2000
+Random Forest,Normal Traffic,1.0,1.0,1.0,1999
+Random Forest,Port Scanning,1.0,1.0,1.0,1
+Random Forest,accuracy,1.0,1.0,1.0,2000
+Random Forest,macro avg,1.0,1.0,1.0,2000
+Random Forest,weighted avg,1.0,1.0,1.0,2000
+Logistic Regression,Normal Traffic,1.0,0.961981,0.980622,1999
+Logistic Regression,Port Scanning,0.012987,1.0,0.025641,1
+Logistic Regression,accuracy,0.962,0.962,0.962,2000
+Logistic Regression,macro avg,0.506494,0.98099,0.503132,2000
+Logistic Regression,weighted avg,0.999506,0.962,0.980145,2000
+XGBoost,Normal Traffic,1.0,0.9995,0.99975,1999
+XGBoost,Port Scanning,0.5,1.0,0.666667,1
+XGBoost,accuracy,0.9995,0.9995,0.9995,2000
+XGBoost,macro avg,0.75,0.99975,0.833208,2000
+XGBoost,weighted avg,0.99975,0.9995,0.999583,2000

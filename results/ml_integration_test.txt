@@ -1,0 +1,82 @@
+============================================================
+ML SERVICE INTEGRATION TEST REPORT
+============================================================
+Model Loaded  : Random Forest (C:\Users\neera\OneDrive\Desktop\minor project\models\best_model.pkl)
+Dataset Used  : C:\Users\neera\OneDrive\Desktop\minor project\dataset\cleaned_data.csv
+Feature Count : 52
+Known Classes : ['Normal Traffic', 'Port Scanning']
+
+[PASS] Test 1 — Held-out Normal record (actual='Normal Traffic')
+{
+  "predicted_class": "Normal",
+  "attack_category": "Normal Traffic",
+  "confidence": 1.0,
+  "risk_score": 0.0,
+  "severity": "Low",
+  "recommended_action": "Continue monitoring network activity.",
+  "validation_notes": {
+    "matched_feature_count": 52,
+    "missing_feature_count": 0,
+    "invalid_fields": [],
+    "ignored_target_columns": []
+  }
+}
+
+[PASS] Test 2 — Held-out Attack record (actual='Port Scanning')
+{
+  "predicted_class": "Attack",
+  "attack_category": "Port Scanning",
+  "confidence": 0.739579,
+  "risk_score": 45.0,
+  "severity": "Medium",
+  "recommended_action": "Review connection patterns and investigate unexpected scanning activity.",
+  "validation_notes": {
+    "matched_feature_count": 52,
+    "missing_feature_count": 0,
+    "invalid_fields": [],
+    "ignored_target_columns": []
+  }
+}
+
+[PASS] Test 3 — Target labels ignored/stripped from input
+{
+  "predicted_class": "Normal",
+  "attack_category": "Normal Traffic",
+  "confidence": 1.0,
+  "risk_score": 0.0,
+  "severity": "Low",
+  "recommended_action": "Continue monitoring network activity.",
+  "validation_notes": {
+    "matched_feature_count": 52,
+    "missing_feature_count": 0,
+    "invalid_fields": [],
+    "ignored_target_columns": [
+      "Attack Type",
+      "Label"
+    ]
+  }
+}
+
+[PASS] Test 4 — Missing/invalid/infinite values imputed safely
+{
+  "predicted_class": "Normal",
+  "attack_category": "Normal Traffic",
+  "confidence": 1.0,
+  "risk_score": 0.0,
+  "severity": "Low",
+  "recommended_action": "Continue monitoring network activity.",
+  "validation_notes": {
+    "matched_feature_count": 3,
+    "missing_feature_count": 49,
+    "invalid_fields": [
+      "Destination Port",
+      "Flow Packets/s"
+    ],
+    "ignored_target_columns": []
+  }
+}
+
+[PASS] Test 5 — Incompatible record rejected
+Raised ValueError as expected: Incompatible log record: none of the expected model features were found. Expected 52 features (e.g., ['Destination Port', 'Flow Duration', 'Total Fwd Packets', 'Total Length of Fwd Packets', 'Fwd Packet Length Max']).
+
+SUMMARY: 5 PASSED | 0 FAILED

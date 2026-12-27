@@ -1,0 +1,5 @@
+Model,Accuracy,Precision (Weighted),Recall (Weighted),F1 Score (Weighted),Precision (Macro),Recall (Macro),Macro F1 Score,Mean Class Recall,Min Class Recall,Recall (Normal Traffic),Recall (Port Scanning)
+Random Forest,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+Decision Tree,0.9995,0.99975,0.9995,0.999583,0.75,0.99975,0.833208,0.99975,0.9995,0.9995,1.0
+XGBoost,0.9995,0.99975,0.9995,0.999583,0.75,0.99975,0.833208,0.99975,0.9995,0.9995,1.0
+Logistic Regression,0.962,0.999506,0.962,0.980145,0.506494,0.98099,0.503132,0.98099,0.961981,0.961981,1.0
