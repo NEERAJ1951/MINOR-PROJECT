@@ -1,33 +1,85 @@
 
 import { useState } from "react";
+import Papa from "papaparse";
 import {
   Upload, FileText, Search, ShieldCheck,
-  ShieldAlert, Trash2, Download, Activity
+  ShieldAlert, Download, Activity, BrainCircuit
 } from "lucide-react";
 import "./LogAnalysis.css";
 
-const sampleLogs = [
-  { id: 1, timestamp: "2026-12-27 10:15:22", source: "192.168.1.105", event: "Failed login attempt", status: "Malicious", severity: "Critical" },
-  { id: 2, timestamp: "2026-12-27 10:16:10", source: "10.0.0.24", event: "Normal network request", status: "Normal", severity: "Low" },
-  { id: 3, timestamp: "2026-12-27 10:17:45", source: "172.16.0.8", event: "Multiple login failures", status: "Malicious", severity: "High" },
-  { id: 4, timestamp: "2026-12-27 10:18:12", source: "192.168.1.22", event: "Port scanning activity", status: "Malicious", severity: "High" },
-  { id: 5, timestamp: "2026-12-27 10:19:30", source: "10.0.0.45", event: "Successful user login", status: "Normal", severity: "Low" },
-  { id: 6, timestamp: "2026-12-27 10:20:11", source: "172.20.0.12", event: "Unusual data transfer", status: "Malicious", severity: "Medium" }
+const MAX_TEST_RECORDS = 10;
+
+const FEATURES = [
+  "Destination Port",
+  "Flow Duration",
+  "Total Fwd Packets",
+  "Total Length of Fwd Packets",
+  "Fwd Packet Length Max",
+  "Fwd Packet Length Min",
+  "Fwd Packet Length Mean",
+  "Fwd Packet Length Std",
+  "Bwd Packet Length Max",
+  "Bwd Packet Length Min",
+  "Bwd Packet Length Mean",
+  "Bwd Packet Length Std",
+  "Flow Bytes/s",
+  "Flow Packets/s",
+  "Flow IAT Mean",
+  "Flow IAT Std",
+  "Flow IAT Max",
+  "Flow IAT Min",
+  "Fwd IAT Total",
+  "Fwd IAT Mean",
+  "Fwd IAT Std",
+  "Fwd IAT Max",
+  "Fwd IAT Min",
+  "Bwd IAT Total",
+  "Bwd IAT Mean",
+  "Bwd IAT Std",
+  "Bwd IAT Max",
+  "Bwd IAT Min",
+  "Fwd Header Length",
+  "Bwd Header Length",
+  "Fwd Packets/s",
+  "Bwd Packets/s",
+  "Min Packet Length",
+  "Max Packet Length",
+  "Packet Length Mean",
+  "Packet Length Std",
+  "Packet Length Variance",
+  "FIN Flag Count",
+  "PSH Flag Count",
+  "ACK Flag Count",
+  "Average Packet Size",
+  "Subflow Fwd Bytes",
+  "Init_Win_bytes_forward",
+  "Init_Win_bytes_backward",
+  "act_data_pkt_fwd",
+  "min_seg_size_forward",
+  "Active Mean",
+  "Active Max",
+  "Active Min",
+  "Idle Mean",
+  "Idle Max",
+  "Idle Min"
 ];
 
 function LogAnalysis() {
-  const [logs, setLogs] = useState(sampleLogs);
+  const [logs, setLogs] = useState([]);
+  const [records, setRecords] = useState([]);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
   const [fileName, setFileName] = useState("");
   const [uploadMessage, setUploadMessage] = useState("");
+  const [processing, setProcessing] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   const malicious = logs.filter(log => log.status === "Malicious").length;
   const normal = logs.filter(log => log.status === "Normal").length;
 
   const filteredLogs = logs.filter(log => {
     const matchesSearch =
-      log.source.includes(search) ||
+      log.source.toLowerCase().includes(search.toLowerCase()) ||
       log.event.toLowerCase().includes(search.toLowerCase());
 
     const matchesFilter =
@@ -36,75 +88,192 @@ function LogAnalysis() {
     return matchesSearch && matchesFilter;
   });
 
-  const handleUpload = async (event) => {
+  const handleUpload = (event) => {
     const file = event.target.files[0];
     if (!file) return;
 
-    const extension = file.name.split(".").pop().toLowerCase();
-
-    if (!["csv", "txt"].includes(extension)) {
-      setUploadMessage("Please upload a CSV or TXT file.");
+    if (!file.name.toLowerCase().endsWith(".csv")) {
+      setUploadMessage("Please upload a CSV file containing the 52 model features.");
       return;
     }
 
     setFileName(file.name);
-    setUploadMessage("File uploaded. Reading records...");
+    setUploadMessage("Reading and validating CSV...");
+    setRecords([]);
+    setLogs([]);
+    setProgress(0);
 
-    try {
-      const text = await file.text();
+    Papa.parse(file, {
+      header: true,
+      skipEmptyLines: true,
+      transformHeader: header => header.replace(/^\uFEFF/, "").trim(),
 
-      let rows = [];
+      complete: (result) => {
+        const headers = result.meta.fields || [];
+        const missingFeatures = FEATURES.filter(
+          feature => !headers.includes(feature)
+        );
 
-      if (extension === "csv") {
-        const lines = text.trim().split(/\r?\n/);
-        const headers = lines[0].split(",").map(h => h.trim().toLowerCase());
+        if (missingFeatures.length > 0) {
+          setUploadMessage(
+            `Invalid CSV. Missing ${missingFeatures.length} model features: ${missingFeatures.slice(0, 5).join(", ")}${missingFeatures.length > 5 ? "..." : ""}`
+          );
+          return;
+        }
 
-        const findColumn = (names) =>
-          headers.findIndex(h => names.includes(h));
+        if (!result.data.length) {
+          setUploadMessage("The CSV file contains no data records.");
+          return;
+        }
 
-        const ipIndex = findColumn(["source", "ip", "source_ip", "src_ip"]);
-        const eventIndex = findColumn(["event", "message", "activity", "log"]);
-        const timeIndex = findColumn(["timestamp", "time", "date"]);
-        const severityIndex = findColumn(["severity", "level"]);
+        const sourceColumn = headers.find(header =>
+          ["Source IP", "source_ip", "src_ip"].includes(header)
+        );
 
-        rows = lines.slice(1).filter(Boolean).map((line, index) => {
-          const values = line.split(",").map(v => v.trim());
-          const severity = severityIndex >= 0 ? values[severityIndex] : "Low";
+        const timeColumn = headers.find(header =>
+          ["Timestamp", "timestamp", "Time", "Date"].includes(header)
+        );
 
-          return {
-            id: index + 1,
-            timestamp: timeIndex >= 0 ? values[timeIndex] : "Not provided",
-            source: ipIndex >= 0 ? values[ipIndex] : "Unknown",
-            event: eventIndex >= 0 ? values[eventIndex] : line,
-            severity: ["Critical", "High", "Medium", "Low"].includes(severity)
-              ? severity
-              : "Low",
-            status: "Pending"
-          };
-        });
-      } else {
-        rows = text.split(/\r?\n/).filter(Boolean).map((line, index) => ({
+        const parsedRecords = result.data.map((row, index) => ({
           id: index + 1,
-          timestamp: "Not provided",
-          source: "Unknown",
-          event: line,
-          severity: "Low",
-          status: "Pending"
+          raw: row,
+          source: sourceColumn ? row[sourceColumn] || "Unknown" : "Unknown",
+          timestamp: timeColumn ? row[timeColumn] || "Not provided" : "Not provided"
         }));
+
+        setRecords(parsedRecords);
+
+        setLogs(parsedRecords.map(record => ({
+          id: record.id,
+          timestamp: record.timestamp,
+          source: record.source,
+          event: "Network flow record",
+          status: "Pending",
+          severity: "Low",
+          confidence: null,
+          riskScore: null,
+          category: null,
+          recommendedAction: null
+        })));
+
+        setUploadMessage(
+          `${parsedRecords.length} records loaded. All 52 model features verified. Click Run ML Analysis to begin.`
+        );
+      },
+
+      error: () => {
+        setUploadMessage("Unable to read the CSV file.");
+      }
+    });
+
+    event.target.value = "";
+  };
+
+  const runMLAnalysis = async () => {
+    if (!records.length || processing) return;
+
+    const batch = records.slice(0, MAX_TEST_RECORDS);
+
+    setProcessing(true);
+    setProgress(0);
+    setUploadMessage(`Starting ML analysis of ${batch.length} records...`);
+
+    for (let i = 0; i < batch.length; i++) {
+      const record = batch[i];
+
+      try {
+        const logRecord = {};
+
+        for (const feature of FEATURES) {
+          const value = record.raw[feature]?.trim();
+
+          logRecord[feature] =
+            value === "" || value === undefined
+              ? null
+              : Number(value);
+        }
+
+        const payload = {
+          log_record: logRecord
+        };
+
+        if (record.source !== "Unknown") {
+          payload.source_ip = record.source;
+        }
+
+        const response = await fetch("/api/ml/predict", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            result.detail
+              ? JSON.stringify(result.detail)
+              : `HTTP ${response.status}`
+          );
+        }
+
+        const assessment = result.risk_assessment;
+
+        setLogs(previous => previous.map(log =>
+          log.id === record.id
+            ? {
+                ...log,
+                status: assessment.prediction === "Normal"
+                  ? "Normal"
+                  : "Malicious",
+                severity: assessment.risk_level,
+                confidence: assessment.confidence,
+                riskScore: assessment.risk_score,
+                category: assessment.attack_category,
+                recommendedAction: result.recommended_action
+              }
+            : log
+        ));
+      } catch (error) {
+        setLogs(previous => previous.map(log =>
+          log.id === record.id
+            ? {
+                ...log,
+                status: "Error",
+                event: error.message
+              }
+            : log
+        ));
       }
 
-      setLogs(rows);
-      setUploadMessage(`${rows.length} records loaded successfully. ML prediction is not connected yet.`);
-    } catch {
-      setUploadMessage("Unable to read this file.");
+      setProgress(i + 1);
+      setUploadMessage(
+        `ML analysis progress: ${i + 1} / ${batch.length} records`
+      );
     }
+
+    setProcessing(false);
+    setUploadMessage(
+      `Analysis finished. ${batch.length} records processed. Check the classification results below.`
+    );
   };
 
   const downloadReport = () => {
     const csv = [
-      "Timestamp,Source,Event,Status,Severity",
+      "Timestamp,Source,Event,Classification,Category,Confidence,Risk Score,Severity",
       ...logs.map(log =>
-        [log.timestamp, log.source, log.event, log.status, log.severity]
+        [
+          log.timestamp,
+          log.source,
+          log.event,
+          log.status,
+          log.category || "",
+          log.confidence ?? "",
+          log.riskScore ?? "",
+          log.severity
+        ]
           .map(value => `"${String(value).replace(/"/g, '""')}"`)
           .join(",")
       )
@@ -113,9 +282,11 @@ function LogAnalysis() {
     const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
+
     link.href = url;
-    link.download = "cybershield-log-report.csv";
+    link.download = "cybershield-ml-report.csv";
     link.click();
+
     URL.revokeObjectURL(url);
   };
 
@@ -127,7 +298,7 @@ function LogAnalysis() {
           <p className="log-eyebrow">SECURITY OPERATIONS / DATA ANALYSIS</p>
           <h2>Log Analysis<span>.</span></h2>
           <p className="log-subtitle">
-            Upload, inspect and analyze system activity logs.
+            Upload, inspect and analyze network activity using machine learning.
           </p>
         </div>
 
@@ -140,25 +311,29 @@ function LogAnalysis() {
         <LogStat icon={FileText} label="Total Records" value={logs.length} />
         <LogStat icon={ShieldCheck} label="Normal Activity" value={normal} />
         <LogStat icon={ShieldAlert} label="Malicious Activity" value={malicious} />
-        <LogStat icon={Activity} label="Pending Analysis" value={logs.filter(l => l.status === "Pending").length} />
+        <LogStat
+          icon={Activity}
+          label="Pending Analysis"
+          value={logs.filter(log => log.status === "Pending").length}
+        />
       </div>
 
       <div className="upload-panel">
         <div className="upload-icon"><Upload size={25}/></div>
-        <h3>Upload System Logs</h3>
-        <p>Upload your CSV or TXT log file for inspection.</p>
+        <h3>Upload Network Flow CSV</h3>
+        <p>Upload a CSV containing all 52 trained model features.</p>
 
         <label className="upload-button">
-          <Upload size={16}/> Choose Log File
+          <Upload size={16}/> Choose CSV File
           <input
             type="file"
-            accept=".csv,.txt"
+            accept=".csv"
             onChange={handleUpload}
             hidden
           />
         </label>
 
-        <small>Supported formats: CSV, TXT</small>
+        <small>Supported format: CSV with 52 model features</small>
 
         {fileName && <p className="upload-filename">{fileName}</p>}
         {uploadMessage && <p className="upload-message">{uploadMessage}</p>}
@@ -167,8 +342,8 @@ function LogAnalysis() {
       <div className="log-table-panel">
         <div className="log-table-heading">
           <div>
-            <h3>Log Records</h3>
-            <p>Review system activity and classification status.</p>
+            <h3>ML Prediction Results</h3>
+            <p>Predictions returned by the FastAPI Random Forest model.</p>
           </div>
         </div>
 
@@ -187,6 +362,7 @@ function LogAnalysis() {
             <option value="Normal">Normal</option>
             <option value="Malicious">Malicious</option>
             <option value="Pending">Pending</option>
+            <option value="Error">Error</option>
           </select>
         </div>
 
@@ -196,9 +372,12 @@ function LogAnalysis() {
               <tr>
                 <th>TIMESTAMP</th>
                 <th>SOURCE IP</th>
-                <th>EVENT DETAILS</th>
                 <th>CLASSIFICATION</th>
+                <th>ATTACK CATEGORY</th>
+                <th>CONFIDENCE</th>
+                <th>RISK SCORE</th>
                 <th>SEVERITY</th>
+                <th>RECOMMENDED ACTION</th>
               </tr>
             </thead>
 
@@ -207,22 +386,35 @@ function LogAnalysis() {
                 <tr key={log.id}>
                   <td>{log.timestamp}</td>
                   <td>{log.source}</td>
-                  <td>{log.event}</td>
                   <td>
                     <span className={`log-status ${log.status.toLowerCase()}`}>
                       {log.status}
                     </span>
                   </td>
+                  <td>{log.category || (log.status === "Error" ? log.event : "—")}</td>
+                  <td>
+                    {log.confidence !== null
+                      ? `${(log.confidence * 100).toFixed(2)}%`
+                      : "—"}
+                  </td>
+                  <td>{log.riskScore ?? "—"}</td>
                   <td>
                     <span className={`log-severity ${log.severity.toLowerCase()}`}>
                       {log.severity}
                     </span>
                   </td>
+                  <td>
+                   {log.recommendedAction || "—"}
+                </td>
                 </tr>
               ))}
 
               {filteredLogs.length === 0 && (
-                <tr><td colSpan="5" className="log-empty">No records found.</td></tr>
+                <tr>
+                  <td colSpan="8" className="log-empty">
+                    No records found.
+                  </td>
+                </tr>
               )}
             </tbody>
           </table>
@@ -233,13 +425,30 @@ function LogAnalysis() {
         </div>
       </div>
 
-      <div className="log-notice">
-        <ShieldCheck size={19}/>
-        <div>
-          <strong>Log processing interface ready</strong>
-          <p>File reading and preview are available. Actual malicious activity prediction requires backend ML integration.</p>
+      {records.length > 0 && (
+        <div className="log-notice">
+          <BrainCircuit size={19}/>
+          <div>
+            <strong>Random Forest ML Analysis</strong>
+            <p>
+              First test is limited to {MAX_TEST_RECORDS} records.
+              {processing
+                ? ` Progress: ${progress}/${Math.min(records.length, MAX_TEST_RECORDS)}`
+                : " Click below to run actual backend predictions."}
+            </p>
+
+            <button
+              className="upload-button"
+              onClick={runMLAnalysis}
+              disabled={processing}
+              style={{ marginTop: "12px", opacity: processing ? 0.6 : 1 }}
+            >
+              <BrainCircuit size={16}/>
+              {processing ? "Analyzing..." : "Run ML Analysis"}
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
     </div>
   );
