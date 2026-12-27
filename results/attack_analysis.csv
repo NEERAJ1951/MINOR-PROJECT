@@ -1,0 +1,3 @@
+Attack Category,Number of Detected Records,Average Risk Score,Highest Severity
+Port Scanning,7,45.0,Medium
+Normal Traffic,9993,0.268,Low

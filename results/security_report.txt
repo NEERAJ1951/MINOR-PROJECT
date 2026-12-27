@@ -1,0 +1,27 @@
+============================================================
+PHASE 8: SECURITY ANALYSIS & RISK ASSESSMENT REPORT
+============================================================
+Generated At               : 2026-12-27T08:56:30.195244+00:00
+Source Predictions File    : C:\Users\neera\OneDrive\Desktop\minor project\results\predictions.csv
+Total Records Analyzed     : 10,000
+Normal Records             : 9,825
+Suspicious Records         : 169
+Detected Attacks           : 6
+Low-Risk Records           : 9,993
+Medium-Risk Records        : 7
+High-Risk Records          : 0
+Critical-Risk Records      : 0
+Overall Average Risk Score : 0.2993 / 100
+
+ATTACK CATEGORY ANALYSIS:
+Attack Category  Number of Detected Records  Average Risk Score Highest Severity
+  Port Scanning                           7              45.000           Medium
+ Normal Traffic                        9993               0.268              Low
+
+SYSTEM-WISE ANALYSIS:
+No valid system/host identifier column (e.g., System ID, Hostname, Source IP) exists in results/predictions.csv. Skipped results/system_analysis.csv rather than inventing System 01, System 02, etc.
+
+RECOMMENDATIONS (based on actual findings):
+  - Port Scanning (7 record(s), highest severity Medium): Review connection patterns and investigate unexpected scanning activity.
+  - Suspicious activity (169 record(s)): review flagged traffic anomalies and low-confidence predictions before dismissing alerts.
+  - Reminder: Detection does not equal prevention, and model confidence reflects classifier certainty rather than guaranteed attack probability.

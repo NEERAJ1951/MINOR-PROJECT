@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-12-27T08:56:30.195244+00:00",
+  "source_predictions_file": "C:\\Users\\neera\\OneDrive\\Desktop\\minor project\\results\\predictions.csv",
+  "total_records_analyzed": 10000,
+  "normal_records": 9825,
+  "suspicious_records": 169,
+  "detected_attacks": 6,
+  "low_risk_records": 9993,
+  "medium_risk_records": 7,
+  "high_risk_records": 0,
+  "critical_risk_records": 0,
+  "overall_average_risk_score": 0.2993,
+  "attack_categories": [
+    {
+      "Attack Category": "Normal Traffic",
+      "Number of Detected Records": 9993,
+      "Average Risk Score": 0.268,
+      "Highest Severity": "Low"
+    },
+    {
+      "Attack Category": "Port Scanning",
+      "Number of Detected Records": 7,
+      "Average Risk Score": 45.0,
+      "Highest Severity": "Medium"
+    }
+  ],
+  "system_analysis_generated": false,
+  "system_analysis_note": "No valid system/host identifier column (e.g., System ID, Hostname, Source IP) exists in results/predictions.csv. Skipped results/system_analysis.csv rather than inventing System 01, System 02, etc.",
+  "recommendations": [
+    "Port Scanning (7 record(s), highest severity Medium): Review connection patterns and investigate unexpected scanning activity.",
+    "Suspicious activity (169 record(s)): review flagged traffic anomalies and low-confidence predictions before dismissing alerts.",
+    "Reminder: Detection does not equal prevention, and model confidence reflects classifier certainty rather than guaranteed attack probability."
+  ]
+}

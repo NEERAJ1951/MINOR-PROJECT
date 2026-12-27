@@ -1,0 +1,27 @@
+Model: XGBoost
+Accuracy            : 99.95%
+Precision (weighted): 99.98%
+Recall (weighted)   : 99.95%
+F1 Score (weighted) : 99.96%
+Macro F1 Score      : 83.32%
+Mean Class Recall   : 99.97%
+Min Class Recall    : 99.95%
+Training Time (s)   : 3.666
+
+Per-Class Recall:
+  - Normal Traffic: 99.95%
+  - Port Scanning: 100.00%
+
+Classification Report:
+                precision    recall  f1-score   support
+
+Normal Traffic       1.00      1.00      1.00      1999
+ Port Scanning       0.50      1.00      0.67         1
+
+      accuracy                           1.00      2000
+     macro avg       0.75      1.00      0.83      2000
+  weighted avg       1.00      1.00      1.00      2000
+
+Confusion Matrix:
+[[1998    1]
+ [   0    1]]

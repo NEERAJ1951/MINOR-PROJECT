@@ -1,0 +1,27 @@
+Model: Logistic Regression
+Accuracy            : 96.20%
+Precision (weighted): 99.95%
+Recall (weighted)   : 96.20%
+F1 Score (weighted) : 98.01%
+Macro F1 Score      : 50.31%
+Mean Class Recall   : 98.10%
+Min Class Recall    : 96.20%
+Training Time (s)   : 0.074
+
+Per-Class Recall:
+  - Normal Traffic: 96.20%
+  - Port Scanning: 100.00%
+
+Classification Report:
+                precision    recall  f1-score   support
+
+Normal Traffic       1.00      0.96      0.98      1999
+ Port Scanning       0.01      1.00      0.03         1
+
+      accuracy                           0.96      2000
+     macro avg       0.51      0.98      0.50      2000
+  weighted avg       1.00      0.96      0.98      2000
+
+Confusion Matrix:
+[[1923   76]
+ [   0    1]]

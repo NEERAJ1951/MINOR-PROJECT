@@ -1,0 +1,226 @@
+
+.log-page {
+  padding: 32px 35px;
+  max-width: 1600px;
+  margin: auto;
+}
+
+.log-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.log-eyebrow {
+  color: #10b981;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 12px;
+}
+
+.log-heading h2 {
+  font-size: 28px;
+  color: #ebebeb;
+  margin: 0;
+}
+
+.log-heading h2 span { color: #10b981; }
+
+.log-subtitle {
+  color: #829093;
+  font-size: 12px;
+  margin-top: 9px;
+}
+
+.log-download, .upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #10372a;
+  color: #10b981;
+  border: 1px solid #22513f;
+  padding: 10px 14px;
+  border-radius: 7px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.log-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.log-stat {
+  padding: 19px;
+  background: #111719;
+  border: 1px solid #252e31;
+  border-radius: 11px;
+}
+
+.log-stat > div { color: #10b981; margin-bottom: 13px; }
+.log-stat p { color: #829093; font-size: 11px; }
+.log-stat h3 { color: #ebebeb; font-size: 25px; margin-top: 7px; }
+
+.upload-panel {
+  background: #111719;
+  border: 1px dashed #365248;
+  border-radius: 12px;
+  text-align: center;
+  padding: 30px 15px;
+  margin-bottom: 20px;
+}
+
+.upload-icon {
+  color: #10b981;
+  margin-bottom: 13px;
+}
+
+.upload-panel h3 { color: #ebebeb; font-size: 15px; }
+.upload-panel > p { color: #829093; font-size: 11px; margin: 8px 0 17px; }
+
+.upload-panel > small {
+  display: block;
+  color: #647276;
+  font-size: 9px;
+  margin-top: 12px;
+}
+
+.upload-filename, .upload-message {
+  color: #10b981 !important;
+  margin-top: 12px !important;
+}
+
+.log-table-panel {
+  background: #111719;
+  border: 1px solid #252e31;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.log-table-heading { padding: 21px; }
+.log-table-heading h3 { color: #ebebeb; font-size: 14px; }
+.log-table-heading p { color: #829093; font-size: 10px; margin-top: 7px; }
+
+.log-controls {
+  display: flex;
+  gap: 12px;
+  padding: 0 21px 18px;
+}
+
+.log-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  background: #0b1012;
+  border: 1px solid #303a3d;
+  padding: 10px;
+  border-radius: 7px;
+  color: #829093;
+}
+
+.log-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 11px;
+}
+
+.log-controls select {
+  background: #0b1012;
+  color: #c0c9ca;
+  border: 1px solid #303a3d;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+.log-table-wrap { overflow-x: auto; }
+
+.log-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 750px;
+}
+
+.log-table th {
+  background: #151c1e;
+  color: #829093;
+  font-size: 9px;
+  letter-spacing: .8px;
+  padding: 14px;
+}
+
+.log-table td {
+  padding: 15px 14px;
+  color: #aab4b6;
+  font-size: 10px;
+  border-bottom: 1px solid #252e31;
+}
+
+.log-status, .log-severity {
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 9px;
+}
+
+.log-status.normal, .log-status.pending {
+  color: #10b981;
+  background: #123328;
+}
+
+.log-status.malicious {
+  color: #f87171;
+  background: #401f21;
+}
+
+.log-severity.critical { color: #f87171; background: #401f21; }
+.log-severity.high { color: #f59e0b; background: #382b19; }
+.log-severity.medium { color: #60a5fa; background: #1b2d40; }
+.log-severity.low { color: #10b981; background: #123328; }
+
+.log-empty {
+  text-align: center;
+  padding: 30px !important;
+}
+
+.log-footer {
+  padding: 15px 21px;
+  color: #829093;
+  font-size: 10px;
+}
+
+.log-notice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 17px;
+  margin-top: 18px;
+  background: rgba(16,185,129,.05);
+  border: 1px solid #214535;
+  border-radius: 10px;
+  color: #10b981;
+}
+
+.log-notice strong { font-size: 11px; }
+.log-notice p { color: #829093; font-size: 10px; margin-top: 6px; line-height: 1.6; }
+
+@media(max-width: 900px) {
+  .log-stats { grid-template-columns: repeat(2, 1fr); }
+  .log-page { padding: 25px 20px; }
+}
+
+@media(max-width: 550px) {
+  .log-heading { flex-direction: column; align-items: flex-start; }
+  .log-controls { flex-direction: column; }
+  .log-page { padding: 20px 14px; }
+}

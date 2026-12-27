@@ -341,6 +341,7 @@ def ml_predict(request: MLPredictionRequest):
 
     finally:
         db.close()    
+
 @app.post("/api/audit")
 def create_audit(request: AuditLogRequest):
     return create_audit_log(
